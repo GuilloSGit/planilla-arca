@@ -8,6 +8,9 @@ Convierte los PDF descargados de **Mis Facilidades (ARCA)** en una planilla Exce
 
 ## Cómo usarla
 
+Guía ilustrada en PDF: [`docs/Planilla-ARCA-guia.pdf`](docs/Planilla-ARCA-guia.pdf) · video con voz en off: [`docs/Planilla-ARCA-video.mp4`](docs/Planilla-ARCA-video.mp4) (datos sintéticos).
+
+
 1. Abrí el sitio (ver «Activar GitHub Pages»).
 2. Arrastrá los PDF (o un `.zip` con ellos). El OCR de ~80 PDF tarda varios minutos: dejá la pestaña abierta.
 3. Revisá cada plan en la tabla. Clic en un plan para ver sus cuotas fila por fila, con la fila «Pago» marcada.
