@@ -5,7 +5,9 @@ import path from 'node:path';
 import { parseReporte, consolidar, resumenPlan, fmtMonto } from '../parser.js';
 
 const dir = process.argv[2] || 'tests/local/ocr';
-const REF = { X000108: '1.000.001,00', X000107: '2.000.002,00', X000105: '3.000.003,00', X000101: '5.000.006,00', X000102: '4.000.004,00', X000109: '1.500.005,00' };
+// Referencia opcional (datos reales, fuera del repo): { "<plan>": "<total>" }
+const refFile = 'tests/local/referencia.json';
+const REF = fs.existsSync(refFile) ? JSON.parse(fs.readFileSync(refFile)) : {};
 const items = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => {
   const j = JSON.parse(fs.readFileSync(path.join(dir, f)));
   return { archivo: j.archivo, reporte: parseReporte(j.paginas, j.archivo) };

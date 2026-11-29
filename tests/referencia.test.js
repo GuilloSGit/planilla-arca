@@ -6,10 +6,12 @@ import fs from 'node:fs'; import path from 'node:path';
 import { parseReporte, consolidar, resumenPlan, fmtMonto } from '../parser.js';
 
 const dir = new URL('./local/ocr/', import.meta.url).pathname;
-const hay = fs.existsSync(dir) && fs.readdirSync(dir).some((f) => f.endsWith('.json'));
-const REF = { X000108: '1.000.001,00', X000107: '2.000.002,00', X000105: '3.000.003,00', X000101: '5.000.006,00', X000102: '4.000.004,00', X000109: '1.500.005,00' };
+const refFile = new URL('./local/referencia.json', import.meta.url).pathname;
+const hay = fs.existsSync(dir) && fs.readdirSync(dir).some((f) => f.endsWith('.json')) && fs.existsSync(refFile);
+// { "<plan>": "<total en formato argentino>" }: datos reales, solo en la carpeta local.
+const REF = hay ? JSON.parse(fs.readFileSync(refFile)) : {};
 
-test('totales de referencia = suma de cuotas = pie del reporte', { skip: !hay && 'sin tests/local/ocr' }, () => {
+test('totales de referencia = suma de cuotas = pie del reporte', { skip: !hay && 'sin tests/local (ocr y referencia.json)' }, () => {
   const items = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => {
     const j = JSON.parse(fs.readFileSync(path.join(dir, f))); return { archivo: j.archivo, reporte: parseReporte(j.paginas, j.archivo) };
   });
